@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>实时天气与时间 · 轻量工具站</title>
+  <meta name="description" content="一个轻量级实时天气与时间展示工具，支持浏览器定位与城市搜索，免费、无广告、秒开。用于测试 SEO 的纯静态站点。" />
+  <meta name="keywords" content="天气,时间,实时天气,天气预报,本地时间,轻量工具" />
+  <meta name="author" content="rubyrose3059" />
+  <link rel="canonical" href="https://rubyrose3059.github.io/weather-time/" />
+  <meta name="theme-color" content="#1E40AF" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="实时天气与时间 · 轻量工具站" />
+  <meta property="og:description" content="免费实时天气与时间，支持定位与城市搜索，秒开无广告。" />
+  <meta property="og:url" content="https://rubyrose3059.github.io/weather-time/" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:site_name" content="实时天气与时间" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="实时天气与时间 · 轻量工具站" />
+  <meta name="twitter:description" content="免费实时天气与时间，支持定位与城市搜索，秒开无广告。" />
+
+  <!-- JSON-LD 结构化数据 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "实时天气与时间",
+    "url": "https://rubyrose3059.github.io/weather-time/",
+    "description": "一个轻量级实时天气与时间展示工具，支持浏览器定位与城市搜索。",
+    "inLanguage": "zh-CN",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://rubyrose3059.github.io/weather-time/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <main class="glass" role="main">
+    <header class="site-head">
+      <h1 class="brand">天气 · 时间</h1>
+      <p class="brand-sub">轻量实时工具 · 免费 · 秒开</p>
+    </header>
+
+    <section class="clock-card" aria-label="当前时间">
+      <div id="clock" class="clock">--:--:--</div>
+      <div id="date" class="date">加载中…</div>
+    </section>
+
+    <section class="weather-card" aria-label="当前天气">
+      <div class="weather-top">
+        <div class="weather-info">
+          <div id="location" class="location">定位中…</div>
+          <div id="condition" class="condition">—</div>
+        </div>
+        <div id="icon" class="weather-icon" aria-hidden="true">⛅</div>
+      </div>
+      <div class="temp-row">
+        <span id="temp" class="temp">--</span><span class="temp-unit">°C</span>
+      </div>
+      <div class="meta-row">
+        <span>体感 <b id="feels">--</b>°</span>
+        <span>湿度 <b id="humidity">--</b>%</span>
+        <span>风速 <b id="wind">--</b> km/h</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="locateBtn" class="btn" type="button">📍 使用我的位置</button>
+      <form id="searchForm" class="search">
+        <input id="cityInput" type="text" placeholder="输入城市，如 上海" autocomplete="off" />
+        <button type="submit" class="btn btn-ghost">搜索</button>
+      </form>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+  </main>
+
+  <footer class="page-foot">
+    <p>数据来源 <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> · 本地时间取自你的设备</p>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
